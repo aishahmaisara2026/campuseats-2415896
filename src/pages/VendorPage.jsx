@@ -56,6 +56,7 @@ export function VendorPage() {
       ...item,
       vendorId: vendor.id,
       vendorName: vendor.name,
+      vendorOwnerUid: vendor.ownerUid ?? null,
     }))
     
      const handleAddToCart = (item) => {

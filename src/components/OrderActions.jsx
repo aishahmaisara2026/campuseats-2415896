@@ -29,7 +29,8 @@ export function OrderActions({order}) {
     }
 
     return (
-        <div className="order-actions">
+        <div className="order-actions" style={{ marginTop: '0.75rem', display: 'flex',
+        flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
             <label htmlFor={`time-${order.id}`}>Pickup</label>
             <input id={`time-${order.id}`}
             type ="time"
@@ -37,7 +38,7 @@ export function OrderActions({order}) {
             onChange={(e) => setTime(e.target.value)}
             />
             <button 
-            types="button"
+            type="button"
             className="btn btn-small"
             onClick={handleSaveTime}
             disabled={time === order.pickupTime}> Save Time

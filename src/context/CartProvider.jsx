@@ -16,16 +16,19 @@ export function CartProvider ({children}) {
         const updatedCount = count + 1
 
         setCart((prevCart) => {
-            const existingIndex = prevCart.findIndex((i) => i.id ===item.id)
+            const existingIndex = prevCart.findIndex((i) => i.id === item.id)
             if (existingIndex > -1) {
                 const updated = [...prevCart]
-                updated[existingIndex].quantity +=1
+                updated[existingIndex] = {
+                    ...updated[existingIndex], quantity:
+                    updated[existingIndex].quantity + 1}
                 return updated
             } else {
                 return [...prevCart, {...item, quantity:1, vendorId, vendorName}]
             }
         })
 
+        //Toast message 
         const itemLabel = updatedCount === 1 ? 'item' : 'items' //if item is 1 than= item if 2/more = items
         setToastMessage(`${updatedCount} ${itemLabel} added to the cart`)
         setShowToast(true)
@@ -41,7 +44,7 @@ export function CartProvider ({children}) {
             setCart ((prevCart) =>
             prevCart.map((item) => {
                 if (item.id == itemId) {
-                    const newQty = item.quantity +delta
+                    const newQty = item.quantity + delta
                     return newQty > 0 ? {...item, quantity: newQty } : null
                 }
                 return item

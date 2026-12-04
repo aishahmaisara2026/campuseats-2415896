@@ -2,6 +2,9 @@ function MenuItemCard({ item, onAdd }) {
   const isAvailable = item.available !== false
   return (
     <div className="menu-item-card">
+      {item.photoUrl && (
+        <img className="photo" src={item.photoUrl} all={item.name} />
+      )}
       <div className="card-header">
         {item.category && <span className="category-tag">{item.category}
           </span>}

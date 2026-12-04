@@ -3,11 +3,10 @@ import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
 
 export function Header() {
-  const { cart } = useCart()
-  const { user, logout } = useAuth()
+  const { user, profile, role, logout } = useAuth()
   const navigate = useNavigate()
 
-  const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 0),0)
+  const {count} = useCart()
 
   async function handleLogout() {
     await logout()
@@ -19,13 +18,16 @@ export function Header() {
       <h1 className="logo">CampusEats</h1>
       <nav className="nav">
         <NavLink to="/">Vendors</NavLink>
-        <NavLink to="/orders">My Orders</NavLink>
-        <NavLink to="/cart">
-          Cart <span className="badge">{cartCount}</span>
+        {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
+        {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+        {role === 'student' && <NavLink to="/become-vendor">Sell Food</NavLink>}
+        { user && <NavLink to="/orders">My Orders</NavLink>}
+        <NavLink to="/cart" className="cart">
+          Cart <span className="badge">{count}</span>
         </NavLink>
         {user ? (
           <>
-            <span className="user-name">Hi, {user.displayName || user.email}</span>
+            <span className="user-name">Hi, { profile?.name ||user.displayName || user.email} ({role})</span>
             <button type="button" className="link" onClick={handleLogout}>
               Log out
             </button>

@@ -1,4 +1,4 @@
-const STEPS = ['Received', 'Prepairing', 'Ready', 'Collected']
+const STEPS = ['Received', 'Preparing', 'Ready', 'Collected']
 
 export function OrderStatus({ status }) {
     const index = STEPS.indexOf(status)

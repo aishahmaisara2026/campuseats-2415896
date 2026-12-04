@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import { subscribeToVendor, subscribeToMenu } from '../services/vendors.js'
+import { subscribeToVendor, subscribeToFilteredMenu,  } from '../services/vendors.js'
 
 /* One vendor plus its menu, both live. Two listeners, so two cleanups.*/
 export function useVendor(vendorId, selectedTags = []) {
@@ -13,7 +13,7 @@ export function useVendor(vendorId, selectedTags = []) {
     useEffect(() => {
         const stopVendor = subscribeToVendor(vendorId, setVendor, (err) =>
         setError(err.message))
-        const stopMenu = subscribeToMenu(vendorId, selectedTags, setMenu, (err) =>
+        const stopMenu = subscribeToFilteredMenu(vendorId, selectedTags, setMenu, (err) =>
         setError(err.message))
 
         // TODO 2: return ONE cleanup function that calls stopVendor() and stopMenu()

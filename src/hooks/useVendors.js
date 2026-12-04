@@ -24,5 +24,5 @@ export function useVendors(){
     }, [reloadKey])
 
     return {vendors, loading, error, reload: () => 
-        setReloadKey((k) =>+1 )}
+        setReloadKey((k) => k + 1 )}
 }
