@@ -57,29 +57,43 @@ async function handleAdd(e) {
 }
 
 return (
-    <div className="dash-grid">
-        <ul className="card cart-list">
-            {menu.map((item) => (
-                <li key={item.id} className="cart-line">
-                    <p className="cart-name">
-                        {item.name} . RM {Number(item.price).toFixed(2)}
-                    </p>
-                    {item.tags?.length > 0 && (
-                        <p className="muted">Tags: {item.tags.join(', ')}</p>
-                    )}
-                    <label>
+    <div className="dashboard-sections">
+        <div className="card order-card">
+            <h3>Menu ({menu.length})</h3>
+            {menu.length === 0 ? (
+                <p className="muted">No menu items added yet.</p>
+            ) : (
+                <ul className="dashboard-list">
+                {menu.map((item) => (
+                <li key={item.id} className="dashboard-order-row">
+                    <div className="order-customer">
+                        <strong>{item.name}</strong>
+                        <span className="muted"> · RM {Number(item.price).toFixed(2)}
+                        </span>
+                    </div>
+
+                    <div className="order-dishes muted">
+                        {item.tags?.length > 0 ? `Tags: ${item.tags.join(', ')}` : 'No tags'}
+                    </div>
+
+                    <div className="order-actions-group">
+                    <label className="status-toggle" style={{ fontSize: '0.9rem' }}>
                         <input type="checkbox"
                         checked={item.available}
-                        onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} /> {' '}
-                        Available
+                        onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} />
+                        <span>Available</span>
                     </label>
                     <button type="button"
-                    className="link danger"
+                    className="danger"
                     onClick={() => deleteMenuItem(vendorId, item.id)}>Delete</button>
+                    </div>
                 </li>
             ))}
         </ul>
+    )}
+    </div>
 
+{/*Add an Item form*/}
         <form className=" card form" onSubmit={handleAdd}>
             <h3> Add an Item </h3>
             {['name', 'description', 'price', 'category', 'photoUrl'].map((f) => (

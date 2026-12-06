@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, useCallback} from 'react'
 
 export function useLocalStorage(key, initialValue) {
     const [value, setValue] = useState(() => {
@@ -20,7 +20,7 @@ export function useLocalStorage(key, initialValue) {
     }
     }, [key])
 
-    const setStoredValue = (newValue) => {
+    const setStoredValue = useCallback((newValue) => {
     setValue((prev) => {
       const resolved = typeof newValue === 'function' ? newValue(prev) : newValue
       try {
@@ -30,7 +30,9 @@ export function useLocalStorage(key, initialValue) {
       }
       return resolved
     })
-    }
+    },
+    [key]
+  )
 
   return [value, setStoredValue]
 }

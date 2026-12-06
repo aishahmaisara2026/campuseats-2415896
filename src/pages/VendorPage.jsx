@@ -3,8 +3,8 @@ import {useVendor} from '../hooks/useVendor.js'
 import {useCart} from '../hooks/useCart.js'
 import MenuList from '../components/MenuList'
 import {Loading, ErrorMessage} from '../components/Status.jsx'
-
-const ALL_TAGS = ['Spicy', 'Sweet', "Chef's Recommend"]
+import {useCallback, useMemo} from 'react'
+import {ALL_TAGS, filterByDietaryTags} from '../features.js'
 
 export function VendorPage() {
     const {id} = useParams()
@@ -42,6 +42,25 @@ export function VendorPage() {
         setSearchParams(nextParams)
     }
 
+    const filteredMenu = useMemo(() => {
+        if (!vendor) return []
+        return filterByDietaryTags(menu, selectedTags)
+            .filter((item) => item.name.toLowerCase().includes(q.toLowerCase()))
+            .map((item) => ({
+                ...item,
+                vendorId: vendor.id,
+                vendorName: vendor.name,
+                vendorOwnerUid: vendor.ownerUid ?? null,
+            }))
+    },[menu, selectedTags, q, vendor])
+    
+     const handleAddToCart = useCallback((item) => {
+        if (!vendor) return
+        addToCart(item, vendor.id, vendor.name)
+     },
+     [addToCart, vendor]
+    )
+
     if(loading) return <Loading/>
     if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()}/>
     if(!vendor){
@@ -49,19 +68,6 @@ export function VendorPage() {
             Vendor Not Found. <Link to="/">Back to vendors</Link>
         </p>)
     }
-
-    const filteredMenu = menu
-    .filter((item) => item.name.toLowerCase().includes(q.toLowerCase()))
-    .map((item) => ({
-      ...item,
-      vendorId: vendor.id,
-      vendorName: vendor.name,
-      vendorOwnerUid: vendor.ownerUid ?? null,
-    }))
-    
-     const handleAddToCart = (item) => {
-        addToCart(item, vendor.id, vendor.name)
-     }
 
      return (
         <div className="vendor-page">

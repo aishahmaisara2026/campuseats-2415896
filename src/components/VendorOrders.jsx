@@ -5,27 +5,44 @@ function VendorOrders ({ownerUid}) {
     const {data: orders } = useSubscription(subscribeToVendorOrders, [ownerUid], [])
     const active = orders.filter((o) => o.status !== 'Collected')
     return (
-        <div className="card">
+        <div className="card order-card">
             <h3>Incoming orders ({active.length})</h3>
-            <ul className="cart-list">
+            {active.length === 0 ? (
+            <p className="muted">No incoming orders right now.</p>
+            ) : (
+            <ul className="dashboard-list">
                 {active.map((order) => {
                     // TODO 3: const next = the status AFTER order.status in STATUSES
                     // Hint: STATUSES[STATUSES.indexOf(order.status) + 1]
-
                     const next = STATUS[STATUS.indexOf(order.status) +1]
 
                     return (
-                        <li key={order.id} className="cart-line">
-                            <p className="cart-name">{order.studentName} . {order.pickupTime}</p>
-                            <p className="muted">{order.items.map((i) => `${i.qty}x ${i.name}`).join(', ')}</p>
-                            <p className="tag">{order.status}</p>
-                            {next && <button className="btn btn-small" onClick={() =>
-                                updateOrderStatus(order.id, next)}>Mark {next}</button>
-                            } 
+                        <li key={order.id} className="dashboard-order-row">
+                            <div className="order-customer">
+                                <strong>{order.studentName}</strong>
+                                <span className="muted"> · {order.pickupTime}</span>
+                            </div>
+
+                            <div className="order-dishes">
+                                {order.items.map((i) => `${i.qty}x ${i.name}`).join(', ')}
+                            </div>
+
+                            <div className="order-actions-group">
+                                <span className="status-pill">{order.status}</span>
+                                {next && (
+                                    <button
+                                        className="btn btn-small"
+                                        onClick={() => updateOrderStatus(order.id, next)}
+                                    >
+                                        Mark {next}
+                                    </button>
+                                )}
+                            </div>
                         </li>
                     )
                 })}
             </ul>
+            )}
         </div>
     )
 }
