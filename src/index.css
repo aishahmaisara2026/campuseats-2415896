@@ -1,3 +1,4 @@
+/* apply across entire app*/
 :root {
   --pink: #e60ea1;
   --pink-light: #fec7ed7d;
@@ -13,6 +14,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 
+/*---------------------------------------------------------------------*/
+/* Navigation Bar in the website header - Header.jsx*/
 .header {
   display: flex;
   justify-content: space-between;
@@ -27,7 +30,7 @@ body { margin: 0; }
 
 .nav a { color: #fff; text-decoration: none; }
 
-.badge {
+/*small circle showing cart item count*/.badge {
   background: #fff;
   color: var(--pink);
   border-radius: 999px;
@@ -37,8 +40,9 @@ body { margin: 0; }
   margin-left: 0.1rem;
 }
 
-.container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
-
+/*------------------------------------------------------------------------------*/
+/* Page wrapper&grid in Layout.jsx, HomePage.jsx, VendorPage.jsx*/
+.container { max-width: 960px; margin: 0 auto; padding: 1.5rem; } /* to center all layout across page*/ 
 
 /* Layout for Vendors and Menu*/
 .grid { display: grid; 
@@ -50,14 +54,15 @@ body { margin: 0; }
   color: inherit !important;
 }
 
-/*Card containers*/
+/*-----------------------------------------------------------------------*/
+/*Vendor Card - VendorCard.jsx rendered on HomePage*/ 
 .card {
   background: #fff;
   border-radius: var(--radius);
   padding: 1rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   border: 1px solid #c5cbd3;
-}
+} /*White rounded box for Dashboard, Cart, Orders box*/
 
 /*Vendor Card component*/
 .vendor-card { background: #ffffff;
@@ -75,19 +80,6 @@ body { margin: 0; }
   overflow: hidden;
 }
 
-.vendor-info {
-  flex: 1;         /* Allows text area to take available space & shrink if needed */
-  min-width: 0;    /*Prevents long text from pushing the badge out of the card */
-}
-
-.vendor-info h3 {
-  margin: 0;
-  font-size: 1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis; /* Adds '...' if vendor name is extremely long */
-}
-
 .thumb {
   width: 64px; height: 64px; flex-shrink: 0;
   display: grid; place-items: center;
@@ -95,21 +87,29 @@ body { margin: 0; }
   border-radius: var(--radius); font-size: 1.5rem; font-weight: 700;
   margin-bottom: 0.5rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
+} /* Pink box (icon/letter) on the left side of VendorCard*/
 
+/*used in VendorCard & VendorPage header*/
 .vendor-info {
-  flex: 1;
-}
+  flex: 1; /* Allows text area to take available space & shrink if needed */
+  min-width: 0; /*Prevents long text from pushing the badge out of the card */
+} /* in HomePage hold vendor (name,location,openHours,...)*/
 
-.vendor-info h3{
-  margin:0;
-  color:#0f172a;
-  font-size: 1.1rem;
-}
+.vendor-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Adds '...' if vendor name is extremely long */
+} /*Bold vendor name in VendorCard*/
 
-.muted { color: var(--muted); margin: 0.2rem 0; font-size: 0.9rem; }
+/* Grey text (locations,openHours,subtitles,...) & to add item in DasboardPage*/
+.badge { color: var(--muted); margin: 0.2rem 0; font-size: 0.9rem; }
+/*Bold price label in MenuItemCard*/
 .price { font-weight: 700; margin: 0.5rem 0; }
 
+/*------------------------------------------------------------------------*/
+/*MenuItemCard - render on VendorPage*/
 .menu-item-card{
   background:#ffffff;
   border: 1px solid #e2e8f0;
@@ -124,26 +124,28 @@ body { margin: 0; }
 .menu-item-card h3, .menu-item-card h4 {
   margin: 0.25rem 0;
   color: #020204;
-}
+} /*Dish title*/
 
 .category-tag {
   font-size: 1rem;
   margin: 0.75rem 0;
 }
 
+/*-----------------------------------------------------------------------------*/
+/*Status button - VendorCard, MenuItemCard, CheckoutForm*/
 .status { display: inline-block; 
   padding: 0.3rem 0.6rem;
   border-radius: 12px;
   font-weight: bold;
   font-size: 0.75rem;
   white-space: nowrap; /* Keeps "Open now" on one line */
-  flex-shrink: 0; }
+  flex-shrink: 0; } /*Open now - in the right of Vendor Card box*/
 
 .status.open { background: var(--pink-light); color: var(--pink); 
   border-radius: var(--radius); font-size: 1 rem; font-weight: 600;
   margin-bottom: 0.5rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);}
 
-.status.closed { background: var(--pink-light); color: var(--pink); 
+.status.closed { background: #b7b6b6b1; color: var(--black); 
   border-radius: var(--radius); font-size: 1 rem; font-weight: 600;
   margin-bottom: 0.5rem;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); } 
 
@@ -152,29 +154,28 @@ body { margin: 0; }
   border: 0; border-radius: 8px;
   background: var(--pink); color: #fff; 
   font-weight: 600; cursor: pointer;
-}
+} /*Add To Cart button*/
 
+/*unclick button when vendor is closed*/
 .btn:disabled { background: #b7b6b6b1; cursor: not-allowed; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); }
 
+/*-------------------------------------------------------------------------------*/
+/* CheckoutForm, CartPage */
 .empty-msg { color: #b3261e; font-size: 1.4rem; }
 
 .cart-container {
-  display: grid; 
-  grid-template-columns: 1.5fr 1.2fr; 
-  gap: 1rem; 
+  display: flex; 
+  grid-template-columns: minmax(0 1.5fr) minmax(0 1fr); 
+  gap: 1rem ; 
   align-items: start;
-}
-
-@media (max-width: 700px) { 
-  .cart-container { 
-    grid-template-columns: 1fr; 
-  } 
-}
+  width: 100%;
+} /* 2 column split - List of item add to cart & Checkout form 
+this to view in desktop*/
 
 .cart-items {
-  max-width: 700px;
+  max-width: 100%;
   padding: 0rem 1rem;
-}
+} /* set the max width&horizontal padding for shopping cart list in CartPage*/
 
 cart-list { 
   list-style: none; 
@@ -183,26 +184,33 @@ cart-list {
   display: flex;
   flex-direction: column;
   gap: 0.25rem; /*Creates space between each item in the cart */
-}
+}/* vertical stack of item in add to cart item list CartPage*/
 
 .cart-line, .cart-item { 
   display: grid; 
   grid-template-columns: 1fr auto auto auto; 
-  gap: 1rem; 
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: space-between; 
   align-items: center; 
   padding: 0.4rem 0; 
   border-bottom: 1px solid #f1f5f9; 
-}
+} /* single row showing dish(name, +/- button % total)*/
 
 .cart-line:last-child, .cart-item:last-child { 
   border-bottom: none; 
 }
 
+.cart-line > :first-child,
+  .cart-item > :first-child {
+    flex: 1 1 100%;
+  }
+
 .controls, .qty { 
   display: flex; 
   align-items: center; 
   gap: 0.5rem; 
-}
+} /* wrapper around +/- button in CartPage*/
 
 .controls button, .qty button { 
   width: 30px; 
@@ -211,7 +219,7 @@ cart-list {
   border: 1px solid #cbd5e1; 
   background: #fff; 
   cursor: pointer; 
-}
+}/* The box of -/+ symbol in CardPage*/
 
 .total { 
   font-size: 1.1rem; 
@@ -221,13 +229,20 @@ cart-list {
   padding-top: 1rem; 
 }
 
+@media (max-width: 768px) {
+  .cart-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*---------------------------------------------------------------------*/
 /* Orders Page Layout & Spacing */
 .orders-list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem; /*Creates vertical gap between each order card */
   margin-top: 1rem;
-}
+}/* vertical stack of order history*/
 
 .order-card {
   margin-bottom: 1rem;
@@ -236,36 +251,39 @@ cart-list {
 .order-card h3 { 
   margin-top: 0; 
   color: var(--pink); 
-}
+} /* style the vendor title in order history in OrderPage*/
 
 .order-card ul { 
   padding-left: 1.25rem; 
   margin: 0.5rem 0; 
-}
+} /* addd left indention and vertical breath room between purchased
+items inside each orderreceipt OrdersPage*/
 
 .order-card li { 
   margin-bottom: 0.3rem; 
 } 
 
-/* Form Styling */
+/*-----------------------------------------------------------------------------*/
+/* Form Styling in CheckoutForm,LoginPage,MenuManager,Footer */
 .form, .checkout-form { 
   display: flex; 
   flex-direction: column; 
   gap: 0.5rem; 
-}
+} /*vertical form layout Checkout,login, Add Menu Item*/
 
 .form label, .checkout-form label { 
   font-weight: 600; 
   font-size: 0.9rem; 
   margin-top: 0rem; 
-}
+}/* make your form label bold in CheckoutForm and Login Page*/
 
 .form input, .form select, .checkout-form input, .checkout-form select { 
   padding: 0.5rem; 
   border: 1px solid #c5cbd3; 
   border-radius: 8px; 
   font: inherit; 
-}
+} /* add inner padding, round corner& light grey border to all text
+ box and dropdown (Mahallah, selection, login inputs, add dish input*/
 
 .field-error { 
   color: #b3261e; 
@@ -287,7 +305,7 @@ cart-list {
   color: #b3261e; 
   font-size: 0.9rem; 
   cursor: pointer; 
-}
+} /* Remove/Delete*/
 
 .footer { text-align: center; 
   color: var(--muted); padding: 2rem 1rem; 
@@ -331,3 +349,103 @@ cart-list {
 .order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6em; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/*---------------------------------------------------------------------*/
+/* DashboardPage Layout & Alignment */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.status-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dashboard-sections {
+  display: flex;
+  flex-direction: column;
+  /*gap: 1rem;*/
+}
+
+.dashboard-list {
+  list-style: none;
+  margin: 0.75rem 0 0 ;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap:0.85rem;
+}
+
+/* Balanced 3-column grid: Customer | Dish | Status + Button */
+.dashboard-order-row {
+  /*display: grid;
+  grid-template-columns: 1.2fr 1.6fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.5rem;
+  margin:0;
+  border-bottom: 1px solid #f1f5f9; */
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.dashboard-order-row:last-child {
+  border-bottom: none;
+}
+
+/* Separates Status Badge and Mark Ready Button */
+.order-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.status-pill {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/*------------------------------------------------------------------------------------------------------*/
+/*To keep the website structure consistent across mobile phones and  deskstop*/
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dashboard-row, .cart-line {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .dashboard-order-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .order-actions-group {
+    justify-content: flex-start;
+    margin-top: 0.25rem;
+  }
+}
