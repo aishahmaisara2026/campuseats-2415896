@@ -51,3 +51,15 @@ menu: Anyone can read menu items, but only the vendor owner or an admin can crea
 order: Only logged in user who place an order can read and change their order status and history, while vendor owner can only approved the food that is in their menu. Once the food is approved, vendor owner can update the status of the food being processed. Additionally, Admin can read and update student order through Firestore. 
 
 3. Hiding links or buttons in React using RoleRoute or conditional rendering only removes visual elements from the browser DOM. This is because react runs entirely on the client device, any user can open the browser developer tools console and inspect the bundled JavaScript or network request, and call Firestore SDK functions like update document directly against the database. Firestore security rules actually stop unauthorized changes because Google server evaluate those rules on every incoming database request before any data is read or modified.
+
+## Week 8:
+1. a. validation.test
+    - Check that valid checkout inputs pass with no errors. Additionally, empty fields return all missing messages, and pickup time outside the vendor operating hours are rejected. This would catch bugs when a student submit an empty checkout form or select a pickup time outside the vendor operating hours.
+    b. MenuItemCard.test
+    - Confirm the dish name and price with the correct formatting rule can appear on screen. Moreover, clicking "Add to cart" button calls onAdd function with the menu item, and the button becomes disabled and notify "Sold out" when the availability=false. This would catch bugs if sold out dishes can still be added to the cart or display price with a missing decimals or wrong format.
+    c. ProtectedRoute.test
+    - uses a mock useAuth hooks to check that unauthentication guest visiting "My orders" page are redirected to login page, while signed in users can view their orders in "My orders" page normally. This would catch bugs in the route guard where a guest accidentally gains access to "My orders" page or get stuck on a blank screen.
+    d. features.test
+    - This test check my personal dietary tags filter when no tags are ticked by returning all dishes and when one of the tags is ticked, it will returned menu item that match the selected tag, while safely ignoring items that does not have selected tag. This would catch bugs where the filter crashes on item missing tags or shows dishes that only match one of the two selected tags.
+
+2. First, I ran 'npm run test:run' to verify all 11 tests and 4 test file passed, then i initialized firebase Hosting with using dist as the public directory and enable the single page app rewrite rule in firebase.json alongside my firestore.rules path. Next, i ran npm run deploy to compile my the production bundle and upload the app to 'https://CampusEats-2415895.web.app'. The error that i encounter was a blank screen because 'React.lazy()' in 'App.jsx' expected default exports, whereas 'DashboardPage', 'AdminPage', and 'SeedPage' only had named export function. I fixed it by adding 'export default' to those three page files and redeploying.
