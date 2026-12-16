@@ -5,9 +5,9 @@ import {
   addMenuItem,
   setItemAvailable,
   deleteMenuItem,
+  updateMenuItem,
 } from '../services/vendors.js'
-
-const ALL_Tags = ['Spicy', 'Sweet', "Chef's Recommend"]
+import {ALL_TAGS} from '../features.js'
 
 const EMPTY = {
     name: '',
@@ -33,6 +33,19 @@ function MenuManager({ vendorId}) {
             : [...prev.tags, tag],
         }))
     }
+
+async function handleToggleExistingTag(item, tag) {
+  const currentTags = Array.isArray(item.tags) ? item.tags : []
+  const updatedTags = currentTags.includes(tag)
+    ? currentTags.filter((t) => t !== tag)
+    : [...currentTags, tag]
+
+  try {
+    await updateMenuItem(vendorId, item.id, { tags: updatedTags })
+  } catch (err) {
+    setError(err.message)
+  }
+}
 
 async function handleAdd(e) {
     e.preventDefault()
@@ -68,8 +81,39 @@ return (
                 <li key={item.id} className="dashboard-order-row">
                     <div className="order-customer">
                         <strong>{item.name}</strong>
-                        <span className="muted"> · RM {Number(item.price).toFixed(2)}
-                        </span>
+                        <div className="muted"> 
+                            RM {Number(item.price).toFixed(2)}
+                        </div>
+                    </div>
+
+                    {/* Edit dietary tags directly on already-listed items */}
+                    <div className="order-dishes"
+                        style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+                    >
+                        {ALL_TAGS.map((tag) => {
+                            const checked =
+                                Array.isArray(item.tags) && item.tags.includes(tag)
+                            return (
+                        <label
+                            key={tag}
+                            style={{ 
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                fontSize: '0.88rem',
+                                cursor: 'pointer',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleExistingTag(item, tag)}
+                        />{' '}
+                        {tag}
+                        </label>
+                        )
+                    })}
                     </div>
 
                     <div className="order-dishes muted">
@@ -77,7 +121,14 @@ return (
                     </div>
 
                     <div className="order-actions-group">
-                    <label className="status-toggle" style={{ fontSize: '0.9rem' }}>
+                    <label className="status-toggle" 
+                    style={{ 
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        fontSize: '0.9rem',
+                        cursor: 'pointer',
+                    }}>
                         <input type="checkbox"
                         checked={item.available}
                         onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} />
@@ -109,7 +160,7 @@ return (
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: '0.5rem 0'}}>
                 <strong>Dietary tags:</strong>
-                {ALL_Tags.map((tag) => (
+                {ALL_TAGS.map((tag) => (
                     <label key={tag} style={{cursor: 'pointer'}}>
                         <input type="checkbox"
                         checked={values.tags.includes(tag)}

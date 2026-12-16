@@ -1,9 +1,11 @@
+import {memo} from 'react'
+
 function MenuItemCard({ item, onAdd }) {
   const isAvailable = item.available !== false
   return (
     <div className="menu-item-card">
       {item.photoUrl && (
-        <img className="photo" src={item.photoUrl} all={item.name} />
+        <img className="photo" src={item.photoUrl} alt={item.name} />
       )}
       <div className="card-header">
         {item.category && <span className="category-tag">{item.category}
@@ -47,4 +49,4 @@ function MenuItemCard({ item, onAdd }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)

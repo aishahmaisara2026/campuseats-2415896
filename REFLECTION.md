@@ -53,7 +53,8 @@ order: Only logged in user who place an order can read and change their order st
 3. Hiding links or buttons in React using RoleRoute or conditional rendering only removes visual elements from the browser DOM. This is because react runs entirely on the client device, any user can open the browser developer tools console and inspect the bundled JavaScript or network request, and call Firestore SDK functions like update document directly against the database. Firestore security rules actually stop unauthorized changes because Google server evaluate those rules on every incoming database request before any data is read or modified.
 
 ## Week 8:
-1.a. validation.test
+1.
+a. validation.test
 - Check that valid checkout inputs pass with no errors. Additionally, empty fields return all missing messages, and pickup time outside the vendor operating hours are rejected. This would catch bugs when a student submit an empty checkout form or select a pickup time outside the vendor operating hours.
 b. MenuItemCard.test
 - Confirm the dish name and price with the correct formatting rule can appear on screen. Moreover, clicking "Add to cart" button calls onAdd function with the menu item, and the button becomes disabled and notify "Sold out" when the availability=false. This would catch bugs if sold out dishes can still be added to the cart or display price with a missing decimals or wrong format.

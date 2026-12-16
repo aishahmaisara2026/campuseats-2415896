@@ -62,6 +62,10 @@ export const setItemAvailable = (vendorId, itemId, available) =>
 export const deleteMenuItem = (vendorId, itemId) =>
     deleteDoc(doc(db, 'vendors', vendorId, 'menu', itemId))
 
+export async function updateMenuItem(vendorId, itemId, patch) {
+  await updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), patch)
+}
+
 /* For one specific vendor*/
 export function subscribeToVendor(vendorId, onData, onError) {
     return onSnapshot(

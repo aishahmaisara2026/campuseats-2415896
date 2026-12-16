@@ -163,48 +163,48 @@ body { margin: 0; }
 /* CheckoutForm, CartPage */
 .empty-msg { color: #b3261e; font-size: 1.4rem; }
 
-.cart-container {
-  display: flex; 
-  grid-template-columns: minmax(0 1.5fr) minmax(0 1fr); 
-  gap: 1rem ; 
+.cart-container,
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
   width: 100%;
 } /* 2 column split - List of item add to cart & Checkout form 
 this to view in desktop*/
 
-.cart-items {
+.cart-items,
+.checkout-form,
+.cart-container > *,
+.cart-layout > * {
+  min-width: 0;
   max-width: 100%;
-  padding: 0rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
 } /* set the max width&horizontal padding for shopping cart list in CartPage*/
 
-cart-list { 
-  list-style: none; 
-  margin: 0; 
-  padding: 0; 
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem; /*Creates space between each item in the cart */
+  gap: 0.75rem;
 }/* vertical stack of item in add to cart item list CartPage*/
 
-.cart-line, .cart-item { 
-  display: grid; 
-  grid-template-columns: 1fr auto auto auto; 
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: space-between; 
-  align-items: center; 
-  padding: 0.4rem 0; 
-  border-bottom: 1px solid #f1f5f9; 
+.cart-line,
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
 } /* single row showing dish(name, +/- button % total)*/
 
 .cart-line:last-child, .cart-item:last-child { 
   border-bottom: none; 
 }
-
-.cart-line > :first-child,
-  .cart-item > :first-child {
-    flex: 1 1 100%;
-  }
 
 .controls, .qty { 
   display: flex; 
@@ -229,9 +229,27 @@ cart-list {
   padding-top: 1rem; 
 }
 
+/* Mobile Phone Fix (iPhone / Android screens <= 768px) */
 @media (max-width: 768px) {
-  .cart-container {
-    grid-template-columns: 1fr;
+  .cart-container,
+  .cart-layout {
+    grid-template-columns: 1fr; /* Stacks Cart above Checkout */
+}
+
+/* Compact 2-row layout per cart item on phone */
+  .cart-line,
+  .cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0rem;
+  }
+
+  /* Item name & unit price span the top row */
+  .cart-line > :first-child,
+  .cart-item > :first-child {
+    flex: 1 1 100%;
   }
 }
 
@@ -240,7 +258,7 @@ cart-list {
 .orders-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem; /*Creates vertical gap between each order card */
+  gap: 1rem; /*Creates vertical gap between each order card */
   margin-top: 1rem;
 }/* vertical stack of order history*/
 
@@ -383,15 +401,10 @@ items inside each orderreceipt OrdersPage*/
 
 /* Balanced 3-column grid: Customer | Dish | Status + Button */
 .dashboard-order-row {
-  /*display: grid;
-  grid-template-columns: 1.2fr 1.6fr auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 0.5rem;
-  margin:0;
-  border-bottom: 1px solid #f1f5f9; */
-  display: grid;
-  grid-template-columns: 1.1fr 1.6fr auto;
+  display: flex;
+  /*grid-template-columns: 1.1fr 1.6fr auto;*/
+  justify-Content: space-between;
+  flex-Wrap: wrap;
   align-items: center;
   gap: 1.25rem;
   padding: 0.85rem 1rem;
