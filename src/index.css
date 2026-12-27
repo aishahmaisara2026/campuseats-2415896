@@ -455,6 +455,8 @@ items inside each orderreceipt OrdersPage*/
   .dashboard-order-row {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+    justify-Content: space-between;
+    flex-Wrap: wrap;
   }
 
   .order-actions-group {
